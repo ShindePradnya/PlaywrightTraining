@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 
-test('Order Product', async function({page}){
+test('Order Product - Sneakers', async function({page}){
 
     await page.goto('https://demowebshop.tricentis.com/login')
 

@@ -9,6 +9,7 @@ test('RegisterPage', async ({ page }) => {
     const address= page.locator("[ng-model='Adress']")
 
 
+    await firstName.highlight()
     await firstName.fill('John')
     await lastName.fill('Doe')
     await address.fill('123 Main St')
@@ -81,7 +82,6 @@ test('RegisterPage', async ({ page }) => {
 
      await page.waitForTimeout(2000)
 
-     
      const confirmPassord= page.locator('#secondpassword')
      //await confirmPassord.scrollIntoViewIfNeeded()
      await confirmPassord.click()
@@ -95,69 +95,4 @@ test('RegisterPage', async ({ page }) => {
     //  })
 
 
-})
-
-test.only('Fill Registration Form', async ({ page }) => {
-
-    await page.goto('https://demo.automationtesting.in/Register.html')
-
-    const firstName= page.getByPlaceholder('First Name')
-    const lastName= page.getByPlaceholder('Last Name')
-    const address= page.locator("[ng-model='Adress']")
-    await firstName.fill('Tom')
-    await lastName.fill('Ford')
-
-    await address.fill('123 Main St')
-
-    await page.locator('input[type="email"]').fill('tom.ford@example.com')
-    await page.locator('input[type="tel"]').fill('9182082738')
-
-    const gender = page.getByLabel('FeMale')
-    await gender.click()
-
-    expect(await gender.isChecked()).toBeTruthy()
-    const cricket = page.locator('#checkbox1')
-    const hockey = page.locator('#checkbox3')
-    await hockey.click()
-    const hobbies= page.locator("[type='checkbox']")
-    const hobbyCount= await hobbies.count()
-    console.log(`Total hobbies: ${hobbyCount}`)
-
-    for(let i=0;i<hobbyCount;i++){ 
-        const hobby = await hobbies.nth(i).getAttribute('value')
-        console.log(hobby)
-        if(hobby.trim() === 'Cricket' )
-            await hobbies.nth(i).click()
-    }
-    const isHobbySelected= await cricket.isChecked()
-    expect(isHobbySelected).toBe(true)
-
-    await page.waitForTimeout(2000)
-
-    const skills= page.locator('#Skills')
-    await skills.selectOption('Java')
-
-    await page.locator('.select2-selection').click();
-    await page.getByRole('treeitem', { name: 'India' }).click();
-
-    const year= page.getByPlaceholder('Year')
-    await year.selectOption({index:1})
-
-    const month= page.getByPlaceholder('Month')
-     await month.selectOption({index:2})
-
-    const day= page.getByPlaceholder('Day')
-     await day.selectOption({index:3})
-
-    await page.locator('#firstpassword').fill('Pass@123')
-    await page.locator('#secondpassword').fill('Pass@123')
-
-    const language= page.locator('#msdd')
-    await language.click()
-    const english= page.getByText('English')
-    await english.click()
-    const languages = page.locator('.ui-corner-all')
-    await languages.last().click()
-    await page.locator('#secondpassword').click()
-    await page.getByRole('button', { name: 'Submit' }).click()
 })

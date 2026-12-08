@@ -86,6 +86,6 @@ test('AlertSwitching', async function({page}){
 })
 
 
-test.only('makemytrip',async function({page}){
+test('makemytrip',async function({page}){
     await page.goto('https://www.makemytrip.com/')
 })
