@@ -1,0 +1,18 @@
+[
+    {
+        "email": "john.xyz@gmail.com",
+        "password": "John@123"
+    },
+    {
+        "email": "lily.xyz@gmail.com",
+        "password": "Lily@123"
+    },
+    {
+        "email": "maria.xyz@gmail.com",
+        "password": "Maria@123"
+    },
+    {
+        "email": "daisy.xyz@gmail.com",
+        "password": "Daisy@123"
+    }
+]
